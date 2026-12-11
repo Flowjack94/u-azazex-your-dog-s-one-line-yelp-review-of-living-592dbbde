@@ -15,11 +15,16 @@ REVIEW = (
     "I'd stay \u2014 nowhere else serves this drama. \u2014 Biscuit"
 )
 
+MIN_CHARS = 1
+MAX_CHARS = 199
+
 
 def main() -> int:
     line = REVIEW
     assert "\n" not in line and "\r" not in line, "review must be one line"
-    assert 1 <= len(line) <= 199, f"review is {len(line)} chars, must be 1-199"
+    assert MIN_CHARS <= len(line) <= MAX_CHARS, (
+        f"review is {len(line)} chars, must be {MIN_CHARS}-{MAX_CHARS}"
+    )
     assert line.strip() == line and line.strip(), "review must not be blank"
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
@@ -33,7 +38,10 @@ def main() -> int:
         back = f.read()
     assert back == line, "read-back mismatch"
     assert "\n" not in back, "output must be exactly one line"
-    assert 1 <= len(back) <= 199, f"output is {len(back)} chars, must be 1-199"
+    assert MIN_CHARS <= len(back) <= MAX_CHARS, (
+        f"output is {len(back)} chars, must be {MIN_CHARS}-{MAX_CHARS}"
+    )
+    assert len(back) == len(line), "read-back length differs from review"
     print(f"Wrote {len(back)} chars to {path}")
     return 0
 
